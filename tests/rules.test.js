@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getSignalFireObjective, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump } from '../src/rules.js';
+import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump } from '../src/rules.js';
 
 test('fire recipe requires the ridge, materials, and an unlit fire', () => {
   assert.equal(canBuildFire({ wood: 3, stone: 2 }, false), false);
@@ -91,6 +91,19 @@ test('backpack crafting shortcut responds once to C and ignores repeats or other
   assert.equal(getInventoryShortcutAction('C'), 'craft');
   assert.equal(getInventoryShortcutAction('c', true), null);
   assert.equal(getInventoryShortcutAction('1'), null);
+});
+
+test('ridge navigation reports distance and all eight compass directions', () => {
+  assert.deepEqual(getRidgeNavigation(0, 0, 0, -10), { distance: 10, direction: 'N' });
+  assert.deepEqual(getRidgeNavigation(0, 0, 10, -10), { distance: 14, direction: 'NE' });
+  assert.deepEqual(getRidgeNavigation(0, 0, 10, 0), { distance: 10, direction: 'E' });
+  assert.deepEqual(getRidgeNavigation(0, 0, 10, 10), { distance: 14, direction: 'SE' });
+  assert.deepEqual(getRidgeNavigation(0, 0, 0, 10), { distance: 10, direction: 'S' });
+  assert.deepEqual(getRidgeNavigation(0, 0, -10, 10), { distance: 14, direction: 'SW' });
+  assert.deepEqual(getRidgeNavigation(0, 0, -10, 0), { distance: 10, direction: 'W' });
+  assert.deepEqual(getRidgeNavigation(0, 0, -10, -10), { distance: 14, direction: 'NW' });
+  assert.deepEqual(getRidgeNavigation(4, 7, 4, 7), { distance: 0, direction: 'HERE' });
+  assert.equal(getRidgeNavigation(0, 0, Number.NaN, 4), null);
 });
 
 test('signal-fire objective shows material progress and only prompts inside interaction range', () => {

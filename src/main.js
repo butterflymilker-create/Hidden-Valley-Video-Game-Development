@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import './style.css';
-import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getSignalFireObjective, INTERACT_DISTANCE, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump } from './rules.js';
+import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, INTERACT_DISTANCE, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump } from './rules.js';
 
 const canvas = document.querySelector('#scene');
 const mapCanvas = document.querySelector('#minimap');
@@ -723,6 +723,12 @@ function updateHUD() {
   const weather = gameHour >= 19 && gameHour < 22 ? 'Rain' : 'Clear';
   document.querySelector('#dayClock').textContent = `Day ${gameDay} · ${clockHour}:${String(gameMinute).padStart(2, '0')} ${period} · ${weather}`;
   const ridgeDistance = Math.hypot(state.x - ridge.x, state.z - ridge.z);
+  const ridgeGuide = document.querySelector('#ridgeGuide');
+  const navigation = getRidgeNavigation(state.x, state.z, ridge.x, ridge.z);
+  ridgeGuide.textContent = state.fireLit
+    ? 'Signal fire lit · ridge secured'
+    : ridgeDistance < 4.1 ? 'You are at the ridge'
+      : `Ridge · ${navigation.distance} units · ${navigation.direction}`;
   const prompt = document.querySelector('#interactionPrompt');
   const reticle = document.querySelector('#reticle');
   document.querySelector('#objective').textContent = getSignalFireObjective(state, ridgeDistance < 4.1, state.fireLit);

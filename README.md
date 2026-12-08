@@ -10,7 +10,7 @@ In earlier conversations, “Roblox-like” referred to the game being 3D. It do
 
 ## Current gameplay
 
-Explore the valley, collect wood, stone, and berries, craft tools and a canteen, manage food and water, shelter from cold weather, and light the signal fire on the ridge.
+Explore the valley, follow the live ridge distance and compass bearing, collect wood, stone, and berries, craft tools and a canteen, manage food and water, shelter from cold weather, and light the signal fire on the ridge.
 
 ## Controls
 

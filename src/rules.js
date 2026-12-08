@@ -89,6 +89,17 @@ export function getInventoryShortcutAction(key, repeat = false) {
   return String(key).toLowerCase() === 'c' ? 'craft' : null;
 }
 
+export function getRidgeNavigation(x, z, targetX, targetZ) {
+  if (![x, z, targetX, targetZ].every(Number.isFinite)) return null;
+  const dx = targetX - x;
+  const dz = targetZ - z;
+  const distance = Math.hypot(dx, dz);
+  if (distance < 0.01) return { distance: 0, direction: 'HERE' };
+  const bearing = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360;
+  const directions = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  return { distance: Math.round(distance), direction: directions[Math.round(bearing / 45) % 8] };
+}
+
 export function getSignalFireObjective(inventory, atRidge, fireLit = false) {
   if (fireLit) return 'Signal fire lit! Smoke marks your way out of the valley.';
   const wood = Math.max(0, Math.floor(Number.isFinite(inventory?.wood) ? inventory.wood : 0));
