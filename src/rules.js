@@ -123,5 +123,3 @@ export function getSignalFireObjective(inventory, atRidge, fireLit = false) {
   if (atRidge) return `At ridge · gather ${Math.max(0, 3 - wood)} wood and ${Math.max(0, 2 - stone)} stone, then press E.`;
   return `Gather wood (${Math.min(wood, 3)}/3) and stone (${Math.min(stone, 2)}/2), then reach the ridge and press E to light the signal fire.`;
 }
-
-[executed on device: Heavenly-Unit (6e547b89-094d-4c2a-8c6b-91ad89160a4b)]
