@@ -65,6 +65,16 @@ export function stepStamina(stamina, deltaSeconds, jogging, moving, recoveryDela
   return { stamina: Math.min(100, current + recoveryTime * recoveryRate), recoveryDelay: nextDelay };
 }
 
+export function stepSurvivalNeeds(hunger, hydration, deltaSeconds, jogging = false) {
+  if (![hunger, hydration, deltaSeconds].every(Number.isFinite) || deltaSeconds <= 0) {
+    return { hunger, hydration };
+  }
+  const exertion = jogging ? 1.5 : 1;
+  return {
+    hunger: Math.max(0, hunger - 0.16 * exertion * deltaSeconds),
+    hydration: Math.max(0, hydration - 0.24 * exertion * deltaSeconds),
+  };
+}
 export function getMoveVector(input) {
   const x = Number(Boolean(input.right)) - Number(Boolean(input.left));
   const z = Number(Boolean(input.backward)) - Number(Boolean(input.forward));
