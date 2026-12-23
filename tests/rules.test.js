@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina } from '../src/rules.js';
+import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina, stepSurvivalNeeds } from '../src/rules.js';
 
 test('fire recipe requires the ridge, materials, and an unlit fire', () => {
   assert.equal(canBuildFire({ wood: 3, stone: 2 }, false), false);
@@ -98,6 +98,12 @@ test('sprinting drains stamina, pauses recovery briefly, and never damages healt
   assert.deepEqual(stepStamina(50, 0, true, true, 0), { stamina: 50, recoveryDelay: 0 });
 });
 
+test('sprinting increases hunger and water use while preserving safe minimums', () => {
+  assert.deepEqual(stepSurvivalNeeds(100, 100, 10, false), { hunger: 98.4, hydration: 97.6 });
+  assert.deepEqual(stepSurvivalNeeds(100, 100, 10, true), { hunger: 97.6, hydration: 96.4 });
+  assert.deepEqual(stepSurvivalNeeds(0.1, 0.1, 10, true), { hunger: 0, hydration: 0 });
+  assert.deepEqual(stepSurvivalNeeds(50, 50, 0, true), { hunger: 50, hydration: 50 });
+});
 test('backpack crafting shortcut responds once to C and ignores repeats or other keys', () => {
   assert.equal(getInventoryShortcutAction('c'), 'craft');
   assert.equal(getInventoryShortcutAction('C'), 'craft');
