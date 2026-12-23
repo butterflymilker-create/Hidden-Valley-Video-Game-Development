@@ -130,5 +130,3 @@ test('signal-fire objective shows material progress and only prompts inside inte
   assert.equal(getSignalFireObjective({ wood: 3, stone: 2 }, true), 'Press E to light the signal fire.');
   assert.equal(getSignalFireObjective({ wood: 3, stone: 2 }, false, true), 'Signal fire lit! Smoke marks your way out of the valley.');
 });
-
-[executed on device: Heavenly-Unit (6e547b89-094d-4c2a-8c6b-91ad89160a4b)]
