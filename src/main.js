@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import './style.css';
-import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, INTERACT_DISTANCE, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina } from './rules.js';
+import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, INTERACT_DISTANCE, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina, stepSurvivalNeeds } from './rules.js';
 
 const canvas = document.querySelector('#scene');
 const mapCanvas = document.querySelector('#minimap');
@@ -800,8 +800,9 @@ function movePlayer(dt) {
   const wasSwimming = swimming;
   swimming = isInShoulderDeepWater(state.x, state.z);
   if (swimming !== wasSwimming) toastMessage(swimming ? 'Shoulder-deep water · swimming' : 'You are back on shore.');
-  state.hunger = Math.max(0, state.hunger - 0.16 * dt);
-  state.hydration = Math.max(0, state.hydration - 0.24 * dt);
+  const needs = stepSurvivalNeeds(state.hunger, state.hydration, dt, jogging);
+  state.hunger = needs.hunger;
+  state.hydration = needs.hydration;
   state.jump = stepJump(state.jump, dt);
   crouchBlend += ((crouching ? 1 : 0) - crouchBlend) * Math.min(1, dt * 12);
   const eyeHeight = 1.67 - crouchBlend * 0.58;
