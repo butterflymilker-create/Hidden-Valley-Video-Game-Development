@@ -93,6 +93,8 @@ test('sprinting drains stamina, pauses recovery briefly, and never damages healt
   assert.deepEqual(duringDelay, { stamina: 83, recoveryDelay: 0.75 });
   const afterDelay = stepStamina(duringDelay.stamina, 1, false, true, duringDelay.recoveryDelay);
   assert.deepEqual(afterDelay, { stamina: 83.625, recoveryDelay: 0 });
+  assert.deepEqual(stepStamina(100, 1, false, true, 0, true), { stamina: 92, recoveryDelay: 1.25 });
+  assert.deepEqual(stepStamina(92, 0.5, false, false, 1.25, true), { stamina: 92, recoveryDelay: 0.75 });
   assert.equal(stepStamina(0, 1, false, false, 0).stamina, 12);
   assert.equal(stepStamina(99, 2, false, false, 0).stamina, 100);
   assert.deepEqual(stepStamina(50, 0, true, true, 0), { stamina: 50, recoveryDelay: 0 });
