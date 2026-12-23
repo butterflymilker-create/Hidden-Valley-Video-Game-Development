@@ -1,6 +1,8 @@
+[Reading 1002 lines from start (total: 1002 lines, 0 remaining)]
+
 import * as THREE from 'three';
 import './style.css';
-import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, INTERACT_DISTANCE, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump } from './rules.js';
+import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, INTERACT_DISTANCE, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina } from './rules.js';
 
 const canvas = document.querySelector('#scene');
 const mapCanvas = document.querySelector('#minimap');
@@ -70,6 +72,7 @@ let lastMouse = { x: 0, y: 0 };
 let previousTime = performance.now();
 let saveClock = 0;
 let hudClock = 0;
+let staminaRecoveryDelay = 0;
 let toastTimer;
 let activeGraphics = 'balanced';
 const ridge = { x: 27, z: -47 };
@@ -791,10 +794,10 @@ function movePlayer(dt) {
     const nz = THREE.MathUtils.clamp(state.z + dz * speed * dt, -72, 72);
     const resolved = resolveMovement(state, { x: nx, z: nz }, solids);
     state.x = resolved.x; state.z = resolved.z;
-    if (jogging) state.stamina = Math.max(0, state.stamina - 17 * dt);
-    else state.stamina = Math.min(100, state.stamina + 1.6 * dt);
-    if (state.stamina <= 0) state.health = Math.max(0, state.health - 0.35 * dt);
-  } else state.stamina = Math.min(100, state.stamina + 12 * dt);
+  }
+  const staminaStep = stepStamina(state.stamina, dt, jogging, moving, staminaRecoveryDelay);
+  state.stamina = staminaStep.stamina;
+  staminaRecoveryDelay = staminaStep.recoveryDelay;
   const wasSwimming = swimming;
   swimming = isInShoulderDeepWater(state.x, state.z);
   if (swimming !== wasSwimming) toastMessage(swimming ? 'Shoulder-deep water · swimming' : 'You are back on shore.');
@@ -999,3 +1002,5 @@ document.addEventListener('visibilitychange', () => {
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, getGraphicsPreset(activeGraphics).pixelRatio)); renderer.setSize(innerWidth, innerHeight); });
 addEventListener('pagehide', saveGame);
 requestAnimationFrame(renderFrame);
+
+[executed on device: Heavenly-Unit (6e547b89-094d-4c2a-8c6b-91ad89160a4b)]
