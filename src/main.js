@@ -998,5 +998,3 @@ document.addEventListener('keyup', event => state.keys.delete(event.key.toLowerC
 window.addEventListener('blur', clearHeldKeys);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) clearHeldKeys();
-
-[executed on device: Heavenly-Unit (6e547b89-094d-4c2a-8c6b-91ad89160a4b)]
