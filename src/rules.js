@@ -1,5 +1,3 @@
-[Reading 125 lines from start (total: 125 lines, 0 remaining)]
-
 export const FIRE_RECIPE = Object.freeze({ wood: 3, stone: 2 });
 export const STONE_AXE_RECIPE = Object.freeze({ wood: 2, stone: 2 });
 export const STONE_PICKAXE_RECIPE = Object.freeze({ wood: 1, stone: 3 });
