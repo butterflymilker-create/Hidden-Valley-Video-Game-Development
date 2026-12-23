@@ -1000,5 +1000,3 @@ document.addEventListener('visibilitychange', () => {
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, getGraphicsPreset(activeGraphics).pixelRatio)); renderer.setSize(innerWidth, innerHeight); });
 addEventListener('pagehide', saveGame);
 requestAnimationFrame(renderFrame);
-
-[executed on device: Heavenly-Unit (6e547b89-094d-4c2a-8c6b-91ad89160a4b)]
