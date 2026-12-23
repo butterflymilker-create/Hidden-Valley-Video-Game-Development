@@ -1,5 +1,3 @@
-[Reading 132 lines from start (total: 132 lines, 0 remaining)]
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina } from '../src/rules.js';
