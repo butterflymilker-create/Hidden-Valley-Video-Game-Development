@@ -794,7 +794,7 @@ function movePlayer(dt) {
     const resolved = resolveMovement(state, { x: nx, z: nz }, solids);
     state.x = resolved.x; state.z = resolved.z;
   }
-  const staminaStep = stepStamina(state.stamina, dt, jogging, moving, staminaRecoveryDelay);
+  const staminaStep = stepStamina(state.stamina, dt, jogging, moving, staminaRecoveryDelay, inDeepWater);
   state.stamina = staminaStep.stamina;
   staminaRecoveryDelay = staminaStep.recoveryDelay;
   const wasSwimming = swimming;
