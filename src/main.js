@@ -1,5 +1,3 @@
-[Reading 1002 lines from start (total: 1002 lines, 0 remaining)]
-
 import * as THREE from 'three';
 import './style.css';
 import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, INTERACT_DISTANCE, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina } from './rules.js';
