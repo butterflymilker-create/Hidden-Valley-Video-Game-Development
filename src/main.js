@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+﻿import * as THREE from 'three';
 import './style.css';
 import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getMovementSpeed, getRidgeNavigation, getSignalFireObjective, INTERACT_DISTANCE, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina, stepSurvivalNeeds } from './rules.js';
 
@@ -640,7 +640,7 @@ function interact() {
   if (kind === 'berry') {
     state.berries++;
     removeResource(object); saveGame(); updateHUD(); drawMinimap();
-    toastMessage(`Gathered wild berries · ${state.berries} in your pack.`); return;
+    toastMessage(`Gathered wild berries ┬╖ ${state.berries} in your pack.`); return;
   }
   const yieldCount = resourceYield(kind, state.equippedTool);
   if (kind === 'wood') state.wood += yieldCount;
@@ -687,7 +687,7 @@ function updateHUD() {
   eatBerryButton.textContent = state.berries ? `Eat berries (${state.berries})` : 'Eat berries';
   eatBerryButton.disabled = state.berries < 1 || state.hunger >= 99;
   const drinkCanteenButton = document.querySelector('#drinkCanteen');
-  drinkCanteenButton.textContent = state.canteenFilled ? 'Drink stored water' : 'Drink stored water · empty';
+  drinkCanteenButton.textContent = state.canteenFilled ? 'Drink stored water' : 'Drink stored water ┬╖ empty';
   drinkCanteenButton.disabled = !state.canteenFilled || state.hydration >= 99;
   craftButton.hidden = state.axe;
   craftButton.disabled = !canCraftStoneAxe(state);
@@ -710,7 +710,7 @@ function updateHUD() {
   document.querySelector('#foodValue').parentElement.classList.toggle('low', isSurvivalStatLow(state.hunger));
   document.querySelector('#waterValue').parentElement.classList.toggle('low', isSurvivalStatLow(state.hydration));
   document.querySelector('#temperatureValue').parentElement.classList.toggle('low', isSurvivalStatLow(state.temperature, 7));
-  document.querySelector('#temperatureValue').textContent = `${Math.round(state.temperature)}°C`;
+  document.querySelector('#temperatureValue').textContent = `${Math.round(state.temperature)}┬░C`;
   document.querySelector('#healthBar').style.width = `${state.health}%`;
   document.querySelector('#staminaBar').style.width = `${state.stamina}%`;
   document.querySelector('#foodBar').style.width = `${state.hunger}%`;
@@ -723,36 +723,36 @@ function updateHUD() {
   const clockHour = gameHour % 12 || 12;
   const period = gameHour >= 12 ? 'PM' : 'AM';
   const weather = gameHour >= 19 && gameHour < 22 ? 'Rain' : 'Clear';
-  document.querySelector('#dayClock').textContent = `Day ${gameDay} · ${clockHour}:${String(gameMinute).padStart(2, '0')} ${period} · ${weather}`;
+  document.querySelector('#dayClock').textContent = `Day ${gameDay} ┬╖ ${clockHour}:${String(gameMinute).padStart(2, '0')} ${period} ┬╖ ${weather}`;
   const ridgeDistance = Math.hypot(state.x - ridge.x, state.z - ridge.z);
   const ridgeGuide = document.querySelector('#ridgeGuide');
   const navigation = getRidgeNavigation(state.x, state.z, ridge.x, ridge.z);
   ridgeGuide.textContent = state.fireLit
-    ? 'Signal fire lit · ridge secured'
+    ? 'Signal fire lit ┬╖ ridge secured'
     : ridgeDistance < 4.1 ? 'You are at the ridge'
-      : `Ridge · ${navigation.distance} units · ${navigation.direction}`;
+      : `Ridge ┬╖ ${navigation.distance} units ┬╖ ${navigation.direction}`;
   const prompt = document.querySelector('#interactionPrompt');
   const reticle = document.querySelector('#reticle');
   document.querySelector('#objective').textContent = getSignalFireObjective(state, ridgeDistance < 4.1, state.fireLit);
   if (ridgeDistance < 4.1) prompt.textContent = state.fireLit
-    ? 'Signal fire lit · rest nearby to recover'
-    : canBuildFire(state, true) ? 'E · Light signal fire' : 'Ridge reached · 3 wood + 2 stone needed';
+    ? 'Signal fire lit ┬╖ rest nearby to recover'
+    : canBuildFire(state, true) ? 'E ┬╖ Light signal fire' : 'Ridge reached ┬╖ 3 wood + 2 stone needed';
   else if (isNearCreek()) {
     prompt.textContent = state.canteen && !state.canteenFilled
-      ? 'E · Fill canteen with fresh water'
-      : state.hydration >= 99 ? 'Fresh stream · you are not thirsty' : 'E · Drink fresh stream water';
+      ? 'E ┬╖ Fill canteen with fresh water'
+      : state.hydration >= 99 ? 'Fresh stream ┬╖ you are not thirsty' : 'E ┬╖ Drink fresh stream water';
     reticle.classList.toggle('targeting', state.hydration < 99 || (state.canteen && !state.canteenFilled));
   }
   else {
     const nearby = targetedResource();
     const yieldCount = nearby.object ? resourceYield(nearby.object.userData.resourceType, state.equippedTool) : 1;
     prompt.textContent = nearby.object && isNearResource(nearby.distance)
-      ? nearby.object.userData.resourceType === 'berry' ? 'E · Gather wild berries' : `E · Gather ${yieldCount} ${nearby.object.userData.resourceType}` : '';
+      ? nearby.object.userData.resourceType === 'berry' ? 'E ┬╖ Gather wild berries' : `E ┬╖ Gather ${yieldCount} ${nearby.object.userData.resourceType}` : '';
     reticle.classList.toggle('targeting', Boolean(nearby.object && isNearResource(nearby.distance)));
   }
   if (ridgeDistance < 4.5) reticle.classList.toggle('targeting', !state.fireLit && canBuildFire(state, true));
-  if (!prompt.textContent && isNearShelter()) prompt.textContent = 'Sheltered · temperature recovers here';
-  if (!prompt.textContent && state.temperature < 7) prompt.textContent = 'Cold exposure · seek shelter or the signal fire';
+  if (!prompt.textContent && isNearShelter()) prompt.textContent = 'Sheltered ┬╖ temperature recovers here';
+  if (!prompt.textContent && state.temperature < 7) prompt.textContent = 'Cold exposure ┬╖ seek shelter or the signal fire';
   prompt.hidden = !prompt.textContent;
 }
 
@@ -799,7 +799,7 @@ function movePlayer(dt) {
   staminaRecoveryDelay = staminaStep.recoveryDelay;
   const wasSwimming = swimming;
   swimming = isInShoulderDeepWater(state.x, state.z);
-  if (swimming !== wasSwimming) toastMessage(swimming ? 'Shoulder-deep water · swimming' : 'You are back on shore.');
+  if (swimming !== wasSwimming) toastMessage(swimming ? 'Shoulder-deep water ┬╖ swimming' : 'You are back on shore.');
   const needs = stepSurvivalNeeds(state.hunger, state.hydration, dt, jogging);
   state.hunger = needs.hunger;
   state.hydration = needs.hydration;
@@ -856,8 +856,8 @@ function showDeathScreen() {
     : 'You will wake at the valley entrance. Your pack and world will be waiting.';
   document.querySelector('#enter').textContent = 'Respawn';
   document.querySelector('#startHint').textContent = state.fireLit
-    ? 'Respawn point · Signal fire'
-    : 'Respawn point · Valley entrance';
+    ? 'Respawn point ┬╖ Signal fire'
+    : 'Respawn point ┬╖ Valley entrance';
   startOverlay.style.display = 'grid';
   if (document.pointerLockElement === canvas) document.exitPointerLock();
   saveGame();
@@ -998,3 +998,7 @@ document.addEventListener('keyup', event => state.keys.delete(event.key.toLowerC
 window.addEventListener('blur', clearHeldKeys);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) clearHeldKeys();
+});
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, getGraphicsPreset(activeGraphics).pixelRatio)); renderer.setSize(innerWidth, innerHeight); });
+addEventListener('pagehide', saveGame);
+requestAnimationFrame(renderFrame);
