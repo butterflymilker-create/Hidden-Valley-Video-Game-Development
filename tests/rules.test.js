@@ -1,6 +1,8 @@
+[Reading 132 lines from start (total: 132 lines, 0 remaining)]
+
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump } from '../src/rules.js';
+import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina } from '../src/rules.js';
 
 test('fire recipe requires the ridge, materials, and an unlit fire', () => {
   assert.equal(canBuildFire({ wood: 3, stone: 2 }, false), false);
@@ -86,6 +88,18 @@ test('survival HUD warning starts at 25 percent and ignores invalid values', () 
   assert.equal(isSurvivalStatLow(7.01, 7), false);
 });
 
+test('sprinting drains stamina, pauses recovery briefly, and never damages health directly', () => {
+  const sprint = stepStamina(100, 1, true, true, 0);
+  assert.deepEqual(sprint, { stamina: 83, recoveryDelay: 1.25 });
+  const duringDelay = stepStamina(sprint.stamina, 0.5, false, true, sprint.recoveryDelay);
+  assert.deepEqual(duringDelay, { stamina: 83, recoveryDelay: 0.75 });
+  const afterDelay = stepStamina(duringDelay.stamina, 1, false, true, duringDelay.recoveryDelay);
+  assert.deepEqual(afterDelay, { stamina: 83.625, recoveryDelay: 0 });
+  assert.equal(stepStamina(0, 1, false, false, 0).stamina, 12);
+  assert.equal(stepStamina(99, 2, false, false, 0).stamina, 100);
+  assert.deepEqual(stepStamina(50, 0, true, true, 0), { stamina: 50, recoveryDelay: 0 });
+});
+
 test('backpack crafting shortcut responds once to C and ignores repeats or other keys', () => {
   assert.equal(getInventoryShortcutAction('c'), 'craft');
   assert.equal(getInventoryShortcutAction('C'), 'craft');
@@ -118,3 +132,5 @@ test('signal-fire objective shows material progress and only prompts inside inte
   assert.equal(getSignalFireObjective({ wood: 3, stone: 2 }, true), 'Press E to light the signal fire.');
   assert.equal(getSignalFireObjective({ wood: 3, stone: 2 }, false, true), 'Signal fire lit! Smoke marks your way out of the valley.');
 });
+
+[executed on device: Heavenly-Unit (6e547b89-094d-4c2a-8c6b-91ad89160a4b)]
