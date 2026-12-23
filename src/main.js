@@ -706,6 +706,7 @@ function updateHUD() {
   document.querySelector('#foodValue').textContent = `${Math.round(state.hunger)}%`;
   document.querySelector('#waterValue').textContent = `${Math.round(state.hydration)}%`;
   document.querySelector('#healthValue').parentElement.classList.toggle('low', isSurvivalStatLow(state.health));
+  document.querySelector('#staminaValue').parentElement.classList.toggle('low', isSurvivalStatLow(state.stamina));
   document.querySelector('#foodValue').parentElement.classList.toggle('low', isSurvivalStatLow(state.hunger));
   document.querySelector('#waterValue').parentElement.classList.toggle('low', isSurvivalStatLow(state.hydration));
   document.querySelector('#temperatureValue').parentElement.classList.toggle('low', isSurvivalStatLow(state.temperature, 7));
