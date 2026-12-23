@@ -50,13 +50,14 @@ export function isSurvivalStatLow(value, threshold = 25) {
   return Number.isFinite(value) && value <= threshold;
 }
 
-export function stepStamina(stamina, deltaSeconds, jogging, moving, recoveryDelay = 0) {
+export function stepStamina(stamina, deltaSeconds, jogging, moving, recoveryDelay = 0, swimming = false) {
   if (!Number.isFinite(stamina) || !Number.isFinite(deltaSeconds) || deltaSeconds <= 0) {
     return { stamina, recoveryDelay };
   }
   const current = Math.max(0, Math.min(100, stamina));
-  if (jogging && moving && current > 0) {
-    return { stamina: Math.max(0, current - 17 * deltaSeconds), recoveryDelay: 1.25 };
+  const drainRate = jogging && moving ? 17 : swimming && moving ? 8 : 0;
+  if (drainRate > 0 && current > 0) {
+    return { stamina: Math.max(0, current - drainRate * deltaSeconds), recoveryDelay: 1.25 };
   }
   const delay = Math.max(0, Number.isFinite(recoveryDelay) ? recoveryDelay : 0);
   const recoveryTime = Math.max(0, deltaSeconds - delay);
