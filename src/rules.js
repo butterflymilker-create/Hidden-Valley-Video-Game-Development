@@ -1,3 +1,5 @@
+[Reading 125 lines from start (total: 125 lines, 0 remaining)]
+
 export const FIRE_RECIPE = Object.freeze({ wood: 3, stone: 2 });
 export const STONE_AXE_RECIPE = Object.freeze({ wood: 2, stone: 2 });
 export const STONE_PICKAXE_RECIPE = Object.freeze({ wood: 1, stone: 3 });
@@ -48,6 +50,21 @@ export function resourceYield(type, equippedTool = null) {
 
 export function isSurvivalStatLow(value, threshold = 25) {
   return Number.isFinite(value) && value <= threshold;
+}
+
+export function stepStamina(stamina, deltaSeconds, jogging, moving, recoveryDelay = 0) {
+  if (!Number.isFinite(stamina) || !Number.isFinite(deltaSeconds) || deltaSeconds <= 0) {
+    return { stamina, recoveryDelay };
+  }
+  const current = Math.max(0, Math.min(100, stamina));
+  if (jogging && moving && current > 0) {
+    return { stamina: Math.max(0, current - 17 * deltaSeconds), recoveryDelay: 1.25 };
+  }
+  const delay = Math.max(0, Number.isFinite(recoveryDelay) ? recoveryDelay : 0);
+  const recoveryTime = Math.max(0, deltaSeconds - delay);
+  const nextDelay = Math.max(0, delay - deltaSeconds);
+  const recoveryRate = moving ? 2.5 : 12;
+  return { stamina: Math.min(100, current + recoveryTime * recoveryRate), recoveryDelay: nextDelay };
 }
 
 export function getMoveVector(input) {
@@ -108,3 +125,5 @@ export function getSignalFireObjective(inventory, atRidge, fireLit = false) {
   if (atRidge) return `At ridge · gather ${Math.max(0, 3 - wood)} wood and ${Math.max(0, 2 - stone)} stone, then press E.`;
   return `Gather wood (${Math.min(wood, 3)}/3) and stone (${Math.min(stone, 2)}/2), then reach the ridge and press E to light the signal fire.`;
 }
+
+[executed on device: Heavenly-Unit (6e547b89-094d-4c2a-8c6b-91ad89160a4b)]
