@@ -83,6 +83,12 @@ export function getMoveVector(input) {
   return length ? { x: x / length, z: z / length } : { x: 0, z: 0 };
 }
 
+export function getMovementSpeed({ inDeepWater = false, crouching = false, jogging = false, stamina = 100 } = {}) {
+  if (inDeepWater) return Number.isFinite(stamina) && stamina <= 0 ? 1.25 : 2.5;
+  if (crouching) return 1.9;
+  return jogging ? 6.1 : 3.8;
+}
+
 export function isNearResource(distance, radius = INTERACT_DISTANCE) {
   return Number.isFinite(distance) && distance <= radius;
 }
@@ -134,3 +140,5 @@ export function getSignalFireObjective(inventory, atRidge, fireLit = false) {
   if (atRidge) return `At ridge · gather ${Math.max(0, 3 - wood)} wood and ${Math.max(0, 2 - stone)} stone, then press E.`;
   return `Gather wood (${Math.min(wood, 3)}/3) and stone (${Math.min(stone, 2)}/2), then reach the ridge and press E to light the signal fire.`;
 }
+
+[executed on device: Heavenly-Unit (6e547b89-094d-4c2a-8c6b-91ad89160a4b)]

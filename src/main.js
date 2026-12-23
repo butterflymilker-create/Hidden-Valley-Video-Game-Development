@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import './style.css';
-import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, INTERACT_DISTANCE, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina, stepSurvivalNeeds } from './rules.js';
+import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getMovementSpeed, getRidgeNavigation, getSignalFireObjective, INTERACT_DISTANCE, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina, stepSurvivalNeeds } from './rules.js';
 
 const canvas = document.querySelector('#scene');
 const mapCanvas = document.querySelector('#minimap');
@@ -785,7 +785,7 @@ function movePlayer(dt) {
   const moving = input.x !== 0 || input.z !== 0;
   const inDeepWater = isInShoulderDeepWater(state.x, state.z);
   const jogging = !inDeepWater && !crouching && state.keys.has('shift') && state.stamina > 1 && moving;
-  const speed = inDeepWater ? 2.5 : crouching ? 1.9 : jogging ? 6.1 : 3.8;
+  const speed = getMovementSpeed({ inDeepWater, crouching, jogging, stamina: state.stamina });
   if (moving) {
     const dx = input.x * Math.cos(state.yaw) + input.z * Math.sin(state.yaw);
     const dz = -input.x * Math.sin(state.yaw) + input.z * Math.cos(state.yaw);
@@ -998,7 +998,5 @@ document.addEventListener('keyup', event => state.keys.delete(event.key.toLowerC
 window.addEventListener('blur', clearHeldKeys);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) clearHeldKeys();
-});
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, getGraphicsPreset(activeGraphics).pixelRatio)); renderer.setSize(innerWidth, innerHeight); });
-addEventListener('pagehide', saveGame);
-requestAnimationFrame(renderFrame);
+
+[executed on device: Heavenly-Unit (6e547b89-094d-4c2a-8c6b-91ad89160a4b)]

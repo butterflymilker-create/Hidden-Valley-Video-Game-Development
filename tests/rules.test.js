@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getRidgeNavigation, getSignalFireObjective, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina, stepSurvivalNeeds } from '../src/rules.js';
+import { canBuildFire, canCraftCanteen, canCraftStoneAxe, canCraftStonePickaxe, craftCanteen, craftStoneAxe, craftStonePickaxe, getGraphicsPreset, getInventoryShortcutAction, getMoveVector, getMovementSpeed, getRidgeNavigation, getSignalFireObjective, isNearResource, isSurvivalStatLow, resolveMovement, resourceYield, startJump, stepJump, stepStamina, stepSurvivalNeeds } from '../src/rules.js';
 
 test('fire recipe requires the ridge, materials, and an unlit fire', () => {
   assert.equal(canBuildFire({ wood: 3, stone: 2 }, false), false);
@@ -14,6 +14,15 @@ test('movement vector is normalized to prevent diagonal speed boosts', () => {
   const diagonal = getMoveVector({ forward: true, right: true });
   assert.ok(Math.abs(Math.hypot(diagonal.x, diagonal.z) - 1) < 1e-10);
   assert.deepEqual(getMoveVector({}), { x: 0, z: 0 });
+});
+
+test('exhausted swimming slows the player until stamina recovers', () => {
+  assert.equal(getMovementSpeed({ inDeepWater: true, stamina: 40 }), 2.5);
+  assert.equal(getMovementSpeed({ inDeepWater: true, stamina: 0 }), 1.25);
+  assert.equal(getMovementSpeed({ inDeepWater: true, stamina: -5 }), 1.25);
+  assert.equal(getMovementSpeed({ jogging: true, stamina: 30 }), 6.1);
+  assert.equal(getMovementSpeed({ crouching: true }), 1.9);
+  assert.equal(getMovementSpeed(), 3.8);
 });
 
 test('resource interaction uses a bounded distance', () => {
@@ -138,3 +147,5 @@ test('signal-fire objective shows material progress and only prompts inside inte
   assert.equal(getSignalFireObjective({ wood: 3, stone: 2 }, true), 'Press E to light the signal fire.');
   assert.equal(getSignalFireObjective({ wood: 3, stone: 2 }, false, true), 'Signal fire lit! Smoke marks your way out of the valley.');
 });
+
+[executed on device: Heavenly-Unit (6e547b89-094d-4c2a-8c6b-91ad89160a4b)]
